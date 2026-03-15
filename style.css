@@ -1,0 +1,338 @@
+:root {
+    --oxford: #1D2731;
+    --coffee: #8B4513;
+    --coffee-light: #D2B48C;
+    --apple-blue: #007AFF;
+    --white: #FFFFFF;
+    --shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+/* LOGIN BACKGROUND SPLIT */
+.login-container { height: 100vh; width: 100%; display: flex; align-items: center; justify-content: center; position: relative; }
+.login-split-bg { position: absolute; inset: 0; display: flex; flex-direction: column; z-index: -1; }
+.bg-white-half { flex: 1; background: var(--white); }
+.bg-coffee-half { flex: 1; background: var(--coffee-light); }
+
+.login-card { background: white; padding: 50px; border-radius: 24px; width: 380px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+.logo-circle { width: 90px; height: 90px; background: #fdfaf5; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--coffee-light); }
+.logo-circle img { width: 50px; }
+.form-group { text-align: left; margin-bottom: 15px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+.form-group input { width: 100%; padding: 12px; border: 1px solid #eee; border-radius: 10px; outline: none; }
+.btn-inspired { width: 100%; padding: 14px; background: var(--coffee); color: white; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; }
+
+
+.sidebar { 
+    width: 85px; 
+    background: #8B4513; 
+    position: fixed; 
+    height: 100vh; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    padding: 25px 0; 
+    z-index: 100;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+.nav-item { 
+    color: #A0AEC0; 
+    font-size: 26px; 
+    cursor: pointer; 
+    margin-bottom: 20px; 
+    padding: 10px; 
+    transition: 0.2s; 
+    border-radius: 12px; 
+}
+
+.nav-item:hover, .nav-item.active { 
+    color: white; 
+    background: rgba(255,255,255,0.2); 
+}
+
+/* Esta es la parte nueva para el sombrero */
+.icon-hat {
+    font-size: 32px; 
+    color: white;
+}
+
+.profile-drawer { position: fixed; top: 0; left: -340px; width: 340px; height: 100vh; background: white; z-index: 200; transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); padding: 40px 30px; box-shadow: 15px 0 40px rgba(0,0,0,0.1); }
+.profile-drawer.open { left: 0; }
+.drawer-header { text-align: center; }
+.drawer-avatar { width: 80px; height: 80px; background: #f0f0f0; border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: bold; border: 1px solid #ddd; }
+.btn-logout { margin-top: 15px; padding: 6px 20px; border-radius: 20px; border: 1px solid #ddd; background: white; cursor: pointer; }
+.drawer-links a { display: block; padding: 15px 0; color: #007749; text-decoration: none; border-bottom: 1px solid #f2f2f7; }
+
+.drawer-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 150; }
+.drawer-overlay.visible { display: block; }
+
+/* MAIN CONTENT */
+.content { margin-left: 85px; padding: 40px; background: #f8f9fa; min-height: 100vh; }
+.course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+.card { background: white; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); position: relative; border: 1px solid #efefef; }
+.card-header { height: 100px; padding: 15px; display: flex; justify-content: flex-end; }
+.palette-btn { width: 32px; height: 32px; border-radius: 50%; background: white; border: none; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; }
+.card-body { padding: 20px; }
+/* Busca .content y reemplázalo por esto para arreglar TODAS las vistas */
+
+.content {
+    margin-left: 85px; /* Mantiene el espacio para la barra café */
+    padding: 40px;
+    min-height: 100vh;
+    background: #f8f9fa;
+    display: block; 
+    width: calc(100% - 85px); /* Crucial: expande el contenido a toda la pantalla */
+    box-sizing: border-box;
+}
+
+/* Ajusta el layout de Mensajes para que no se vea como celular */
+.apple-chat-wrapper {
+    display: flex; /* Mantiene lista de contactos a la izquierda y chat a la derecha */
+    height: 80vh;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+/* Ajusta el Calendario para que use todo el ancho */
+.calendar-days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr); /* 7 columnas para los días de la semana */
+    gap: 15px;
+}
+
+/* APPLE MESSAGES STYLE */
+.apple-chat-wrapper { background: white; height: 75vh; border-radius: 18px; display: flex; overflow: hidden; box-shadow: var(--shadow); }
+.chat-sidebar-list { width: 30%; border-right: 1px solid #f2f2f7; padding: 10px; }
+.chat-view-main { flex: 1; display: flex; flex-direction: column; }
+.chat-view-header { padding: 20px; border-bottom: 1px solid #f2f2f7; font-weight: bold; text-align: center; }
+.chat-view-body { flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; background: white; }
+.msg { max-width: 70%; padding: 10px 16px; border-radius: 20px; font-size: 14px; line-height: 1.4; }
+.msg.sent { align-self: flex-end; background: var(--apple-blue); color: white; border-bottom-right-radius: 4px; }
+.msg.received { align-self: flex-start; background: #e5e5ea; color: black; border-bottom-left-radius: 4px; }
+.chat-view-input { padding: 15px; display: flex; gap: 10px; border-top: 1px solid #f2f2f7; }
+.chat-view-input input { flex: 1; padding: 10px 18px; border-radius: 25px; border: 1px solid #ddd; outline: none; }
+.chat-view-input button { width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--apple-blue); color: white; font-weight: bold; cursor: pointer; }
+
+/* CALENDARIO */
+.calendar-container { background: white; padding: 25px; border-radius: 20px; box-shadow: var(--shadow); }
+.calendar-header-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+.calendar-days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+.day-box { height: 90px; background: #fdfdfd; border: 1px solid #f2f2f7; border-radius: 10px; padding: 10px; font-size: 12px; }
+
+/* MODAL */
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center; }
+.modal-content-white { background: white; width: 90%; max-width: 600px; border-radius: 24px; padding: 35px; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+.modal-header-top { display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 20px; margin-bottom: 20px; }
+.modal-final-grade { text-align: right; }
+.modal-final-grade span { display: block; font-size: 2.5rem; font-weight: bold; color: #444; }
+
+.popover-colors { position: absolute; background: white; padding: 12px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); display: none; z-index: 500; }
+.color-grid-picker { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.c-circle { width: 25px; height: 25px; border-radius: 50%; cursor: pointer; border: 1px solid #eee; }
+
+/* Estilos Nuevos para Secciones de Curso */
+.aqua { background-color: var(--coffee-light) !important; color: #010a12 !important; }
+
+.modules-grid { display: grid; grid-template-columns: 250px 1fr; gap: 20px; margin-top: 20px; }
+
+.start-card { background: #f5f5f5; padding: 30px; border-radius: 20px; text-align: center; }
+
+.module-cards-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+
+.sub-card { 
+    padding: 35px 15px; border-radius: 18px; text-align: center; 
+    font-weight: bold; cursor: pointer; transition: 0.3s; 
+}
+.sub-card:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+.back-btn { background: none; border: none; font-weight: bold; cursor: pointer; color: #8B4513; margin-bottom: 15px; }
+
+/* --- NUEVO DISEÑO DE INTRODUCCIÓN --- */
+
+.course-intro-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    max-width: 1100px;
+}
+
+/* Banner Marrón */
+.intro-banner-card {
+    background: #8B4513; /* Tu color café */
+    color: white;
+    padding: 40px;
+    border-radius: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.intro-banner-card .badge {
+    background: rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.btn-iniciar {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border-radius: 10px;
+    border: none;
+    background: white;
+    color: #333;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-iniciar:hover {
+    background: #f0f0f0;
+    transform: scale(1.05);
+}
+
+.banner-icon-stack img {
+    width: 60px;
+    filter: brightness(0) invert(1); /* Hace el icono blanco */
+    opacity: 0.8;
+}
+
+/* Grid de opciones (Temario y Actividades) */
+.intro-grid-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas iguales */
+    gap: 20px;
+}
+
+.option-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border: 1px solid transparent;
+}
+
+.option-card:hover {
+    transform: translateY(-5px);
+    border-color: #8B4513;
+}
+
+.option-icon-circle {
+    width: 50px;
+    height: 50px;
+    background: #fdfaf5;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.option-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+    color: #1D2731;
+}
+
+.option-info p {
+    color: #777;
+    font-size: 0.9rem;
+}
+
+/* --- VISTA TEMARIO (ESTILO CAFÉ) --- */
+.accordion-trigger {
+    background: var(--coffee-light); /* Cambiado de aqua a café claro */
+    padding: 15px 25px;
+    border-radius: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: var(--oxford);
+}
+
+.topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.topic-box {
+    background: white;
+    border: 2px solid var(--coffee-light); /* Borde café claro */
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.topic-box h4 {
+    margin-bottom: 5px;
+    color: var(--coffee);
+}
+
+/* --- VISTA ACTIVIDADES (BOTONES HORIZONTALES) --- */
+.tasks-horizontal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Reutilizamos la clase sub-card con el color café */
+.sub-card.cafe-claro {
+    background-color: var(--coffee-light) !important;
+    color: var(--oxford) !important;
+    padding: 35px 15px;
+    border-radius: 18px;
+    text-align: center;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+}
+
+.sub-card.gray-lite {
+    background-color: #e0e0e0;
+    color: #888;
+    cursor: not-allowed;
+}
+
+/* --- DETALLE DE TAREA --- */
+.task-card-full {
+    background: white;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid #eee;
+}
+
+.btn-subir {
+    background: var(--oxford);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 10px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.view {
+    width: 100%;
+    max-width: 1200px; /* Evita que en pantallas muy grandes se estire demasiado */
+    margin: 0 auto;    /* Centra el contenido en la pantalla */
+    display: none;     /* Se mantiene oculto hasta que JS lo active */
+}

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma Académica Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="login-screen" class="login-container">
+        <div class="login-split-bg">
+            <div class="bg-white-half"></div>
+            <div class="bg-coffee-half"></div>
+        </div>
+        <div class="login-card">
+            <div class="logo-circle">
+                <img src="https://cdn-icons-png.flaticon.com/512/2997/2997313.png" alt="Logo">
+            </div>
+            <h2>Inicia sesión</h2>
+            <div class="form-group">
+                <label>Usuario</label>
+                <input type="text" id="email" placeholder="carolina">
+            </div>
+            <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" id="password" placeholder="1234">
+            </div>
+            <button id="login-btn" class="btn-inspired">Entrar</button>
+        </div>
+    </div>
+
+    <div id="main-app" class="app-container" style="display: none;">
+        
+        <aside class="sidebar">
+            <nav class="nav-menu">
+                <div class="nav-item icon-hat" onclick="toggleProfileDrawer()" title="Mi Perfil">🎓</div>
+                
+                <hr style="width: 30%; opacity: 0.2; margin: 10px 0;">
+                
+                <div class="nav-item" id="nav-home" onclick="renderHome()" title="Tablero">🏠</div>
+                <div class="nav-item" id="nav-grades-btn" onclick="openGrades()" title="Calificaciones">📊</div>
+                <div class="nav-item" id="nav-chats-btn" onclick="openChats()" title="Mensajes">💬</div>
+                <div class="nav-item" id="nav-calendar-btn" onclick="openCalendar()" title="Calendario">📅</div>
+            </nav>
+        </aside>
+
+        <div id="profile-drawer" class="profile-drawer">
+            <span class="close-drawer" onclick="toggleProfileDrawer()">&times;</span>
+            <div class="drawer-header">
+                <div class="drawer-avatar">CE</div>
+                <h3>Carolina Cárdenas Esparza</h3>
+                <p style="color: #666; font-size: 0.9rem;">Ingeniería de Software</p>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+            <hr class="drawer-sep">
+            <div class="drawer-links">
+                <a href="#">Notificaciones</a>
+                <a href="#">Archivos</a>
+                <a href="#">Configuraciones</a>
+                <a href="#" style="color: #888; font-style: italic;">Heredados (ePortfolios)</a>
+            </div>
+        </div>
+        <div id="drawer-overlay" class="drawer-overlay" onclick="toggleProfileDrawer()"></div>
+
+        <main class="content">
+            <section id="view-home" class="view">
+                <header class="main-header"><h1>Tablero</h1><hr></header>
+                <div class="course-grid" id="courseGrid"></div>
+            </section>
+
+            <section id="view-course-intro" class="view" style="display: none;">
+                <header class="main-header">
+                    <h1 class="course-title-display" style="font-size: 2rem; font-weight: 700;">Materia</h1>
+                    <hr style="margin: 15px 0; opacity: 0.1;">
+                </header>
+
+                <div class="course-intro-layout">
+                    <div class="intro-banner-card">
+                        <div class="banner-text">
+                            <span class="badge">Curso Activo</span>
+                            <h2 class="course-title-display">Materia</h2>
+                            <p>Bienvenido al curso. Aquí encontrarás los recursos iniciales.</p>
+                            <button class="btn-iniciar" onclick="startCourse()">Iniciar curso</button>
+                        </div>
+                        <div class="banner-icon-stack">
+                            <img src="https://cdn-icons-png.flaticon.com/512/3557/3557635.png" alt="icon">
+                        </div>
+                    </div>
+
+                    <div class="intro-grid-options">
+                        <div class="option-card" onclick="startCourse()">
+                            <div class="option-icon-circle">📋</div>
+                            <div class="option-info">
+                                <h3>Temario</h3>
+                                <p>Ver unidades y contenidos.</p>
+                            </div>
+                        </div>
+                        <div class="option-card" onclick="openActivities()">
+                            <div class="option-icon-circle">⚡</div>
+                            <div class="option-info">
+                                <h3>Actividades</h3>
+                                <p>Tareas y evaluaciones.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-course-modules" class="view" style="display: none;">
+                <button class="back-btn" onclick="showView('view-course-intro')">← Volver</button>
+                <div class="modules-grid">
+                    <div class="module-card start-card">
+                        <div class="play-icon-circle" style="background:var(--coffee-light); width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto; color:white;">▶</div>
+                        <h2 style="margin-top:15px">Iniciar curso</h2>
+                        <img src="https://cdn-icons-png.flaticon.com/512/3462/3462214.png" style="width:100px; margin-top:20px;">
+                    </div>
+                    <div class="module-cards-group">
+                        <div class="sub-card aqua">Acreditaciones</div>
+                        <div class="sub-card aqua">Requerimientos</div>
+                        <div class="sub-card aqua" onclick="openTemario()">Metodología</div>
+                        <div class="sub-card aqua" onclick="openTemario()">Temario</div>
+                        <div class="sub-card aqua">Calendario</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-tasks" class="view" style="display: none;">
+                <button class="back-btn" onclick="showView('view-course-intro')">← Volver</button>
+                <header class="main-header"><h1>Actividades</h1><hr></header>
+                <div class="tasks-horizontal-grid">
+                    <div class="sub-card cafe-claro" onclick="viewTaskDetail('Tarea 1')">Actividad 1</div>
+                    <div class="sub-card cafe-claro" onclick="viewTaskDetail('Tarea 2')">Actividad 2</div>
+                    <div class="sub-card cafe-claro" onclick="viewTaskDetail('Tarea 3')">Actividad 3</div>
+                    <div class="sub-card cafe-claro" onclick="viewTaskDetail('Tarea 4')">Actividad 4</div>
+                    <div class="sub-card gray-lite">Certificación</div>
+                </div>
+            </section>
+
+            <section id="view-task-detail" class="view" style="display: none;">
+                <button class="back-btn" onclick="showView('view-tasks')">← Volver</button>
+                <div class="task-card-full">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <h2 id="displayTaskName">Tarea 1</h2>
+                        <button class="btn-subir">Subir Tarea</button>
+                    </div>
+                    <div style="margin: 20px 0; display: flex; gap: 30px; font-size: 0.9rem; color: #555;">
+                        <span><strong>Entrega:</strong> Martes 23:59</span>
+                        <span><strong>Puntos:</strong> 100</span>
+                        <span><strong>Tipo:</strong> Archivo / URL</span>
+                    </div>
+                    <hr style="opacity: 0.1; margin-bottom: 20px;">
+                    <h3>Instrucciones:</h3>
+                    <p style="color: #666; margin-top: 10px;">Realiza una investigación profunda sobre el tema tratado en clase. Sube tu archivo en formato PDF.</p>
+                </div>
+            </section>
+
+            <section id="view-course-intro" class="view" style="display: none;">
+                <header class="main-header"><h1 class="course-title-display">Materia</h1><hr></header>
+                <div class="course-intro-container">
+                    <div class="intro-banner">
+                        <h2 class="course-title-display">Materia</h2>
+                        <h3>Introducción</h3>
+                        <p>Bienvenido al curso. Aquí encontrarás los recursos iniciales.</p>
+                    </div>
+                    <div class="course-sections-grid">
+                        <div class="section-box themes-box" onclick="alert('Mostrando temas...')">
+                            <h2>Temas</h2>
+                            <p>Haz clic para ver el desglose.</p>
+                        </div>
+                        <div class="navigation-buttons">
+                            <div class="section-box nav-card" onclick="openActivities()"><h2>Actividades</h2></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-course-modules" class="view" style="display: none;">
+                <div class="course-modules-container">
+                    <button class="back-btn" onclick="openIntro(currentCourseName)">← Volver</button>
+                    <div class="modules-grid">
+                        <div class="module-card start-card">
+                            <div class="play-icon">▶</div>
+                            <h2>Iniciar curso</h2>
+                            <img src="https://via.placeholder.com/150" alt="Student" class="student-img">
+                        </div>
+                        <div class="module-cards-group">
+                            <div class="sub-card teal">Acreditaciones</div>
+                            <div class="sub-card teal">Requerimientos</div>
+                            <div class="sub-card teal" onclick="openTemario()">Metodología</div>
+                            <div class="sub-card teal" onclick="openTemario()">Temario</div>
+                            <div class="sub-card teal">Calendario</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-temario" class="view" style="display: none;">
+                <button class="back-btn" onclick="showView('view-course-modules')">← Volver</button>
+                <div class="temario-container">
+                    <div class="accordion-item">
+                        <div class="accordion-trigger active">Temas del 1 al 5 <span>▲</span></div>
+                        <div class="topics-grid">
+                            <div class="topic-box"><h4>Tema 1</h4><p>Introducción a Big Data</p></div>
+                            <div class="topic-box"><h4>Tema 2</h4><p>Ciencia de Datos</p></div>
+                            <div class="topic-box"><h4>Tema 3</h4><p>Casos de Uso</p></div>
+                            <div class="topic-box"><h4>Tema 4</h4><p>Procesamiento</p></div>
+                            <div class="topic-box"><h4>Tema 5</h4><p>Hadoop</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-task-detail" class="view" style="display: none;">
+                <div class="task-detail-header">
+                    <h1 class="course-title-display">Materia</h1>
+                    <div class="task-title-row">
+                        <h2>Tarea 1</h2>
+                        <button class="btn-black">Subir Tarea</button>
+                    </div>
+                </div>
+                <div class="task-info-bar">
+                    <div><strong>Fecha de entrega:</strong> Martes a las 23:59</div>
+                    <div><strong>Puntos:</strong> 100</div>
+                    <div><strong>Entregando:</strong> Cuadro de texto, URL o Archivo</div>
+                    <div><strong>Disponible hasta:</strong> 17 de Feb</div>
+                </div>
+                <div class="task-instructions">
+                    <h3>Instrucciones:</h3>
+                    <p>Aquí van las instrucciones detalladas de tu actividad...</p>
+                </div>
+            </section>
+
+            <section id="view-tasks" class="view" style="display: none;">
+                <header class="main-header"><h1>Actividades</h1><hr></header>
+                <div class="tasks-accordion">
+                    <div class="accordion-header"><span>▼ Tareas Pendientes</span></div>
+                    <div class="tasks-list" id="tasksList"></div>
+                </div>
+            </section>
+
+            <section id="view-grades" class="view" style="display: none;">
+                <header class="main-header"><h1>Calificaciones</h1><hr></header>
+                <div class="grades-cards-grid" id="gradesGrid"></div>
+            </section>
+
+            <section id="view-chats" class="view" style="display: none;">
+                <header class="main-header"><h1>Mensajes</h1><hr></header>
+                <div class="apple-chat-wrapper">
+                    <div class="chat-sidebar-list" id="chatList"></div>
+                    <div class="chat-view-main">
+                        <div class="chat-view-header" id="activeChatHeader">Selecciona un contacto</div>
+                        <div class="chat-view-body" id="chatMessages"></div>
+                        <div class="chat-view-input">
+                            <input type="text" id="messageInput" placeholder="iMessage">
+                            <button onclick="sendMessage()">↑</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-calendar" class="view" style="display: none;">
+                <header class="main-header"><h1>Calendario</h1><hr></header>
+                <div class="calendar-container">
+                    <div class="calendar-header-nav">
+                        <button onclick="changeMonth(-1)">❮</button>
+                        <h2 id="monthDisplay">Marzo 2026</h2>
+                        <button onclick="changeMonth(1)">❯</button>
+                    </div>
+                    <div class="calendar-days-grid" id="calendarGrid"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="modal-grades" class="modal">
+        <div class="modal-content-white">
+            <span class="close-modal" onclick="closeGradesModal()">&times;</span>
+            <div class="modal-header-top">
+                <h2 id="modal-sub-name">Materia</h2>
+                <div class="modal-final-grade">
+                    <small>Promedio</small>
+                    <span id="modal-avg-val">95</span>
+                </div>
+            </div>
+            <div class="modal-list" id="modalActivities"></div>
+        </div>
+    </div>
+
+    <div id="color-popover" class="popover-colors">
+        <div class="color-grid-picker" id="colorPicker"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
